@@ -1,0 +1,15 @@
+[package]
+name = "forkrepro"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.29", features = ["extension-module"] }
+pyo3-async-runtimes = { version = "0.29", features = ["tokio-runtime"] }
+rigetti-pyo3 = { version = "=0.8.4", features = ["async-tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+
+[workspace]
